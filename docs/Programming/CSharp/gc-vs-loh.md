@@ -1,8 +1,9 @@
-# .NET Core Internals Thực Chiến (Phần 1/3): Giải Mã Garbage Collection, Server GC & Cái Bẫy Large Object Heap
+# Giải Mã Garbage Collection, Server GC & Cái Bẫy Large Object Heap
 
 > **TL;DR:** RAM của ứng dụng ASP.NET Core tăng cao trên container chưa chắc đã là memory leak — rất có thể đó là hành vi mặc định của **Server GC**. Ngược lại, hệ thống hoàn toàn có thể dính **OutOfMemoryException (OOM)** dù RAM tổng vẫn còn dư do **phân mảnh LOH**. Bài viết này đi thẳng vào cơ chế vận hành của Generational GC, LOH, và cách dùng `ArrayPool<T>` đúng chuẩn mà không tự bắn vào chân trên production.
 
-_Đây là Bài 1 trong series 3 phần về **.NET Core Internals thực chiến** dành cho kỹ sư backend. Hai phần tiếp theo sẽ đi sâu vào `async/await` & ThreadPool Starvation (Phần 2) và DI Lifetimes & Captive Dependency (Phần 3)._
+_Đây là Bài 1 trong series 3 phần về **.NET Core Internals thực chiến** dành cho kỹ sư backend. Hai phần tiếp theo sẽ đi sâu vào [`async/await` & ThreadPool Starvation](./threadpool-starvation.md) và DI Lifetimes & Captive Dependency (Phần 3)._
+
 
 ---
 
@@ -263,4 +264,4 @@ Mở file `.gcdump` thu được bằng Visual Studio hoặc PerfView để nhì
 
 ---
 
-_Ở **Phần 2/3**, chúng ta sẽ mổ xẻ một hiện tượng còn khó chịu hơn cả OOM: tại sao CPU server chỉ ở mức 10% nhưng toàn bộ API lại treo cứng — và cách bắt sống **ThreadPool Starvation** trong 5 phút bằng `dotnet-stack`._
+_Ở phần sau, chúng ta sẽ mổ xẻ một hiện tượng còn khó chịu hơn cả OOM: tại sao CPU server chỉ ở mức 10% nhưng toàn bộ API lại treo cứng — và cách bắt sống **ThreadPool Starvation** trong 5 phút bằng `dotnet-stack`._
