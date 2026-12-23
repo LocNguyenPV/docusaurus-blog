@@ -2,8 +2,7 @@
 
 > **TL;DR:** RAM của ứng dụng ASP.NET Core tăng cao trên container chưa chắc đã là memory leak — rất có thể đó là hành vi mặc định của **Server GC**. Ngược lại, hệ thống hoàn toàn có thể dính **OutOfMemoryException (OOM)** dù RAM tổng vẫn còn dư do **phân mảnh LOH**. Bài viết này đi thẳng vào cơ chế vận hành của Generational GC, LOH, và cách dùng `ArrayPool<T>` đúng chuẩn mà không tự bắn vào chân trên production.
 
-_Đây là Bài 1 trong series 3 phần về **.NET Core Internals thực chiến** dành cho kỹ sư backend. Hai phần tiếp theo sẽ đi sâu vào [`async/await` & ThreadPool Starvation](./threadpool-starvation.md) và DI Lifetimes & Captive Dependency (Phần 3)._
-
+_Đây là Bài 1 trong series 3 phần về **.NET Core Internals thực chiến** dành cho kỹ sư backend. Hai phần tiếp theo sẽ đi sâu vào [`async/await` & ThreadPool Starvation](./threadpool-starvation.md) và [DI Lifetimes & Captive Dependency (Phần 3).](./di-lifetime.md)_
 
 ---
 

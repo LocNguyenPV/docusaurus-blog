@@ -2,7 +2,7 @@
 
 > **TL;DR:** Một trong những sự cố gây bối rối nhất trên production của hệ thống ASP.NET Core là **CPU chỉ ở mức 5–15%, RAM bình thường, nhưng API lại timeout hàng loạt**. Thủ phạm thường không nằm ở phần cứng, mà ở **ThreadPool Starvation** do _sync-over-async_ (`.Result`, `.Wait()`) hoặc các khối đồng bộ ẩn trên hot-path. Bài viết này bóc tách cơ chế State Machine, lý do ASP.NET Core ít bị deadlock kiểu cũ nhưng lại cực dễ "chết đói" thread, và cách bắt sống thủ phạm trong 5 phút bằng `dotnet-counters` và `dotnet-stack`.
 
-_Đây là Bài 2 trong series 3 phần về **.NET Core Internals thực chiến** dành cho kỹ sư backend. Bạn có thể xem lại [**Phần 1** về Garbage Collection & LOH](./gc-vs-loh.md), và đón đọc **Phần 3** về DI Lifetimes & Captive Dependency._
+_Đây là Bài 2 trong series 3 phần về **.NET Core Internals thực chiến** dành cho kỹ sư backend. Bạn có thể xem lại [**Phần 1** về Garbage Collection & LOH](./gc-vs-loh.md), và đón đọc [**Phần 3** về DI Lifetimes & Captive Dependency.](./di-lifetime.md)_
 
 ---
 
