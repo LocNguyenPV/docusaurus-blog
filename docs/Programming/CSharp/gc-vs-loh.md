@@ -4,6 +4,7 @@
 
 _Đây là Bài 1 trong series 3 phần về **.NET Core Internals thực chiến** dành cho kỹ sư backend. Hai phần tiếp theo sẽ đi sâu vào [`async/await` & ThreadPool Starvation](./threadpool-starvation.md) và DI Lifetimes & Captive Dependency (Phần 3)._
 
+
 ---
 
 ## 1. Tại sao API chạy mượt ở Local nhưng lên Production lại "ăn RAM"?
